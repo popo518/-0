@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a1020" />
   <meta name="description" content="مستقبلي — مساحة هادئة لتنظيم العبادة والدراسة والصحة والعادات والحياة." />
-  <title>مستقبلي | مساحة لحياتك</title>
+  <title>مستقبلي | مساحتك بطريقتك</title>
+  <meta name="application-name" content="مستقبلي" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -19,8 +20,8 @@
         <div><div class="brand-name">مستقبلي</div><div class="brand-sub">خطوة اليوم تصنع غداً أفضل</div></div>
       </div>
       <div class="profile-mini">
-        <div class="avatar">م</div>
-        <div class="profile-copy"><strong>مساحتك الشخصية</strong><span id="todayLabelSide">اليوم</span></div>
+        <div class="avatar" id="profileAvatar">م</div>
+        <div class="profile-copy"><strong id="profileNameSide">مساحتك الشخصية</strong><span id="todayLabelSide">اليوم</span></div>
         <span class="status-dot"></span>
       </div>
       <nav class="nav-list" aria-label="القائمة الرئيسية">
@@ -39,7 +40,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="quote-mini">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<small>سورة الشرح · ٦</small></div>
-        <div class="version">مستقبلي · إصدار 1.0</div>
+        <div class="version">مستقبلي · إصدار 2.0</div>
       </div>
     </aside>
 
@@ -50,6 +51,8 @@
           <div><div class="eyebrow" id="todayLabel">الثلاثاء، ١ ديسمبر ٢٠٢٦</div><div class="page-heading" id="pageHeading">مساء الخير، إبراهيم</div></div>
         </div>
         <div class="top-actions">
+          <button class="icon-button" id="helpBtn" title="شرح التطبيق" aria-label="شرح التطبيق">؟</button>
+          <button class="notification-button" id="notificationsBtn" title="الإشعارات" aria-label="مركز الإشعارات">♧<span id="notificationCount" class="notification-count hidden">0</span></button>
           <button class="icon-button" id="quickAdd" title="إضافة مهمة">＋</button>
           <div class="today-pill"><span class="pulse"></span><span id="dayDate">١ ديسمبر ٢٠٢٦</span></div>
         </div>
@@ -59,6 +62,7 @@
     </main>
   </div>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div id="onboardingRoot" class="onboarding-root hidden"></div>
   <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div></div>
   <script src="app.js"></script>
   <script>
