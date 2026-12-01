@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1020" />
+  <meta name="description" content="مستقبلي — مساحة هادئة لتنظيم العبادة والدراسة والصحة والعادات والحياة." />
+  <title>مستقبلي | مساحة لحياتك</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">م</div>
+        <div><div class="brand-name">مستقبلي</div><div class="brand-sub">خطوة صغيرة كل يوم</div></div>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar">م</div>
+        <div class="profile-copy"><strong>مساحتك الشخصية</strong><span id="todayLabelSide">اليوم</span></div>
+        <span class="status-dot"></span>
+      </div>
+      <nav class="nav-list" aria-label="القائمة الرئيسية">
+        <div class="nav-caption">مساحتي</div>
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
+        <button class="nav-item" data-page="faith"><span class="nav-icon">☾</span><span>العبادة والقرآن</span></button>
+        <button class="nav-item" data-page="study"><span class="nav-icon">▤</span><span>الدراسة</span></button>
+        <button class="nav-item" data-page="health"><span class="nav-icon">♡</span><span>الصحة واللياقة</span></button>
+        <button class="nav-item" data-page="habits"><span class="nav-icon">✳</span><span>العادات</span></button>
+        <div class="nav-caption">حياتي</div>
+        <button class="nav-item" data-page="journal"><span class="nav-icon">▧</span><span>المذكرات والمشاعر</span></button>
+        <button class="nav-item" data-page="life"><span class="nav-icon">◷</span><span>تنظيم الحياة</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span><span>التقدم والإحصائيات</span></button>
+        <div class="nav-caption">التطبيق</div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>الإعدادات والنسخ الاحتياطي</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-mini">«إِنَّ مَعَ الْعُسْرِ يُسْرًا»<small>سورة الشرح · ٦</small></div>
+        <div class="version">مستقبلي · إصدار 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu icon-button" id="mobileMenu" aria-label="فتح القائمة">☰</button>
+          <div><div class="eyebrow" id="todayLabel">الثلاثاء، ١ ديسمبر ٢٠٢٦</div><div class="page-heading" id="pageHeading">مساء الخير، إبراهيم</div></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="quickAdd" title="إضافة مهمة">＋</button>
+          <div class="today-pill"><span class="pulse"></span><span id="dayDate">١ ديسمبر ٢٠٢٦</span></div>
+        </div>
+      </header>
+      <div class="content-wrap" id="appContent" aria-live="polite"></div>
+      <footer class="app-footer"><span>مستقبلي</span><span>لا تحتاج أن تنجز كل شيء اليوم؛ فقط ابدأ.</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div></div>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
